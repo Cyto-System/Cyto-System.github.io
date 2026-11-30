@@ -83,6 +83,7 @@ interface ModelIntroProps {
   subnav?: { href: string; label: string }[];
   githubUrl?: string;
   paperUrl?: string;
+  paperLabel?: string;
   lang: Lang;
 }
 
@@ -98,6 +99,7 @@ export const ModelIntro: React.FC<ModelIntroProps> = ({
   subnav,
   githubUrl,
   paperUrl,
+  paperLabel,
   lang,
 }) => {
   const zh = lang === 'zh';
@@ -168,7 +170,7 @@ export const ModelIntro: React.FC<ModelIntroProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-950/12 bg-white hover:border-emerald-600/50 hover:text-emerald-800 text-xs font-medium text-[#0C261B] shadow-[0_1px_2px_rgba(6,78,59,0.04)] transition-colors whitespace-nowrap"
                   >
                     <FileText className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                    <span>{zh ? '论文 PDF' : 'Paper (PDF)'}</span>
+                    <span>{paperLabel ?? (zh ? '论文 PDF' : 'Paper (PDF)')}</span>
                     <ArrowUpRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
                   </a>
                 ) : (

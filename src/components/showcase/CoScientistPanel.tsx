@@ -27,6 +27,8 @@ export const CoScientistPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
           { href: '#cosci-results', label: zh ? '研究结果' : 'Study results' },
         ]}
         githubUrl="https://github.com/Cyto-System/Cyto.CoScientist"
+        paperUrl="https://arxiv.org/abs/2611.37495"
+        paperLabel={zh ? '技术报告（arXiv）' : 'Technical report (arXiv)'}
       />
       <div className="pt-12 sm:pt-14 border-t border-emerald-950/[0.08]">
         <CoSciArchitecture lang={lang} />
