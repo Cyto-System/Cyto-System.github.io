@@ -108,6 +108,8 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
           { href: '#perturbation-benchmark', label: zh ? '基准评测' : 'Benchmarks' },
         ]}
         githubUrl="https://github.com/Cyto-System/Cyto.Perturbation"
+        paperUrl="https://arxiv.org/abs/2611.37414"
+        paperLabel={zh ? '论文（arXiv）' : 'Paper (arXiv)'}
       />
 
       {/* 01 Framework */}
