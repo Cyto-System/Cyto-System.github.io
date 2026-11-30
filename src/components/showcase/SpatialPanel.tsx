@@ -143,7 +143,10 @@ export const SpatialPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
       tagline={zh ? '面向空间转录组表征学习与生成的统一基础模型' : 'A unified foundation model for spatial transcriptomic representation and generation'}
       description={zh ? 'SUDOKU 是融合基因表达与空间位置的基础模型，通过 VQ-VAE 表达编码与空间坐标感知 Transformer 掩码去噪的两阶段训练，统一支持跨切片邻域检索、多尺度聚类、细胞状态补全与免疫招募预测。' : 'SUDOKU integrates gene expression and spatial positions through two-stage learning—VQ-VAE expression encoding followed by masked denoising with a coordinate-aware Transformer—to support cross-section niche retrieval, multi-scale clustering, cell-state completion, and immune recruitment prediction.'}
       subnav={[{ href: '#spatial-architecture', label: zh ? '模型架构' : 'Model architecture' }, { href: '#spatial-representation', label: zh ? 'SUDOKU 表征任务' : 'SUDOKU representation' }, { href: '#spatial-generation', label: zh ? 'SUDOKU 生成任务' : 'SUDOKU generation' }]}
-      githubUrl="https://github.com/Cyto-System/Cyto.Spatial" />
+      githubUrl="https://github.com/Cyto-System/Cyto.Spatial"
+      paperUrl="https://arxiv.org/abs/2611.37044"
+      paperLabel={zh ? '论文(arXiv)' : 'Paper (arXiv)'}
+    />
     <section className="spatial-section" aria-labelledby="spatial-architecture">
       <div className="spatial-heading-row"><EyebrowHeading id="spatial-architecture" index="01" kicker="MODEL ARCHITECTURE" title={zh ? '模型架构' : 'Model architecture'} accent={zh ? '两阶段学习，统一表征与生成。' : 'Two-stage learning. Unified representation and generation.'} /><div className="spatial-motion-controls">
         <button type="button" onClick={() => setPaused(p => !p)} disabled={reduced} aria-pressed={paused}>{paused ? <Play size={14} /> : <Pause size={14} />}{zh ? (paused ? '播放动效' : '暂停动效') : (paused ? 'Play' : 'Pause')}</button>
