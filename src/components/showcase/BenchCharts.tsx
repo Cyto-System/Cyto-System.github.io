@@ -417,7 +417,7 @@ export const HeatmapMatrix: React.FC<{
   );
 };
 
-/** 6. 2D Pareto / Trade-off Scatter Plot (for RELAY Macro-F1 vs pgAUROC & Spatial SPAC-seq). */
+/** 6. 2D Pareto / Trade-off Scatter Plot (for PerturbOracle Macro-F1 vs pgAUROC & Spatial SPAC-seq). */
 export const ScatterPlot: React.FC<{
   points: {
     id: string;

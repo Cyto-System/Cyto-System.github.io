@@ -103,20 +103,20 @@ test('method case films carry no metric boxes (numbers live in the results secti
   }
 });
 
-test('RELAY perturbation benchmarks lead all primary PerturbQA metrics and cover buildup, OOD, and unseen compounds', () => {
-  const relayMain = PERTURBATION_MAIN.find((r) => r.paradigm === 'ours');
-  assert.ok(relayMain);
+test('PerturbOracle perturbation benchmarks lead all primary PerturbQA metrics and cover buildup, OOD, and unseen compounds', () => {
+  const oracleMain = PERTURBATION_MAIN.find((r) => r.paradigm === 'ours');
+  assert.ok(oracleMain);
   for (const row of PERTURBATION_MAIN) {
-    assert.ok(relayMain.deF1 >= row.deF1);
-    assert.ok(relayMain.deWgBAcc >= row.deWgBAcc);
-    assert.ok(relayMain.dePgAuroc >= row.dePgAuroc);
-    assert.ok(relayMain.dirF1 >= row.dirF1);
-    assert.ok(relayMain.dirWgBAcc >= row.dirWgBAcc);
-    assert.ok(relayMain.dirPgAuroc >= row.dirPgAuroc);
+    assert.ok(oracleMain.deF1 >= row.deF1);
+    assert.ok(oracleMain.deWgBAcc >= row.deWgBAcc);
+    assert.ok(oracleMain.dePgAuroc >= row.dePgAuroc);
+    assert.ok(oracleMain.dirF1 >= row.dirF1);
+    assert.ok(oracleMain.dirWgBAcc >= row.dirWgBAcc);
+    assert.ok(oracleMain.dirPgAuroc >= row.dirPgAuroc);
   }
   assert.equal(PERTURBATION_BUILDUP.length, 7);
   assert.equal(PERTURBATION_OOD.length, 3);
-  assert.equal(PERTURBATION_DRUG.length, 5);
+  assert.equal(PERTURBATION_DRUG.length, 6);
 });
 
 test('scVerity identity benchmarks lead every cohort in both accuracy and Macro-F1 and improve across verification stages', () => {

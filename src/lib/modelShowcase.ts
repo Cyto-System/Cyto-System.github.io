@@ -1,7 +1,7 @@
 // Content for the four-model showcase (Spatial / Identity / Perturbation / CoScientist).
 // Every number below is taken from the Cyto-System repositories:
 //   Cyto.CoScientist  README.md, assets/research-cycle.png, videos/*_case_demo_v*.mp4
-//   Cyto.Perturbation README_zh.md, RELAY slide deck (landscape framework figure)
+//   Cyto.Perturbation README_zh.md, PerturbOracle framework figure
 //   SUDOKU            README_zh.md, docs/assets/sudoku-architecture.png
 // Editorial rule: each fact appears in exactly one place on the page.
 import type { BilingualText, Lang } from './cytoDomain';
@@ -19,7 +19,7 @@ export interface ShowcaseModel {
 export const SHOWCASE_MODELS: ShowcaseModel[] = [
   { id: 'spatial', index: '01', name: 'Cyto.Spatial', release: { zh: 'SUDOKU · 空间基座', en: 'SUDOKU · Spatial' } },
   { id: 'identity', index: '02', name: 'Cyto.Identity', release: { zh: 'scVerity · 开放世界注释', en: 'scVerity · Open-world annotation' } },
-  { id: 'perturbation', index: '03', name: 'Cyto.Perturbation', release: { zh: 'RELAY · 扰动迁移', en: 'RELAY · Transfer' } },
+  { id: 'perturbation', index: '03', name: 'Cyto.Perturbation', release: { zh: 'PerturbOracle · 扰动迁移', en: 'PerturbOracle · Transfer' } },
   { id: 'coscientist', index: '04', name: 'Cyto.CoScientist', release: { zh: '案例展示', en: 'Case showcase' } },
 ];
 
@@ -464,7 +464,7 @@ export function formatClock(seconds: number): string {
 }
 
 // ---------------------------------------------------------------------------
-// Cyto.Spatial (SUDOKU) and Cyto.Perturbation (RELAY)
+// Cyto.Spatial (SUDOKU) and Cyto.Perturbation (PerturbOracle)
 // ---------------------------------------------------------------------------
 
 export const SPATIAL_PARTS: { title: BilingualText; body: BilingualText; hotspot: Hotspot }[] = [
@@ -756,16 +756,15 @@ export const PERTURBATION_STAGES: { code: string; title: BilingualText; body: Bi
   },
 ];
 
-// Landscape framework figure from the Cyto.Perturbation (RELAY) slide deck
-// (Manuscript/deliverables/Cyto_Perturbation_RELAY_汇报.pptx, slide 3), downscaled from 5524×3138.
+// Landscape framework figure for Cyto.Perturbation (PerturbOracle).
 export const PERTURBATION_FIGURE = {
-  src: '/assets/perturbation/relay_framework_wide.png',
+  src: '/assets/perturbation/perturboracle_framework_wide.png',
   width: 3000,
   height: 1704,
 };
 
 // ---------------------------------------------------------------------------
-// Cyto.Perturbation (RELAY) · Benchmark tables (from Manuscript/sections/experiments.tex & RELAY deck slide 4)
+// Cyto.Perturbation (PerturbOracle) · Benchmark tables (arXiv:2611.37414)
 // ---------------------------------------------------------------------------
 
 export type PerturbParadigm = 'prior' | 'reasoning' | 'retrieval' | 'continuous' | 'ours';
@@ -786,7 +785,7 @@ export const PERTURBATION_PARADIGM_LABEL: Record<PerturbParadigm, BilingualText>
   reasoning: { zh: '机制推理 LLM', en: 'LLM reasoning' },
   retrieval: { zh: '标签检索 LLM', en: 'Label retrieval' },
   continuous: { zh: '连续表达预测', en: 'Continuous prediction' },
-  ours: { zh: 'RELAY (Cyto)', en: 'RELAY (ours)' },
+  ours: { zh: 'PerturbOracle (Cyto)', en: 'PerturbOracle (ours)' },
 };
 
 /** Table 1: PerturbQA (116,041 DE & 16,208 DIR test queries, equal cell-line means). */
@@ -798,7 +797,8 @@ export const PERTURBATION_MAIN: PerturbMainRow[] = [
   { method: 'STATE', paradigm: 'continuous', deF1: 0.6795, deWgBAcc: 0.5559, dePgAuroc: 0.5452, dirF1: 0.7414, dirWgBAcc: 0.6171, dirPgAuroc: 0.6584 },
   { method: 'PerturbDiff', paradigm: 'continuous', deF1: 0.7370, deWgBAcc: 0.5433, dePgAuroc: 0.5336, dirF1: 0.7792, dirWgBAcc: 0.6445, dirPgAuroc: 0.6788 },
   { method: 'PertOmni', paradigm: 'continuous', deF1: 0.8021, deWgBAcc: 0.6109, dePgAuroc: 0.6479, dirF1: 0.8441, dirWgBAcc: 0.7231, dirPgAuroc: 0.8020 },
-  { method: 'RELAY', paradigm: 'ours', deF1: 0.8941, deWgBAcc: 0.6574, dePgAuroc: 0.7732, dirF1: 0.8722, dirWgBAcc: 0.7672, dirPgAuroc: 0.8611 },
+  { method: 'CellGemma', paradigm: 'continuous', deF1: 0.8086, deWgBAcc: 0.6203, dePgAuroc: 0.6718, dirF1: 0.8204, dirWgBAcc: 0.6796, dirPgAuroc: 0.8020 },
+  { method: 'PerturbOracle', paradigm: 'ours', deF1: 0.8941, deWgBAcc: 0.6574, dePgAuroc: 0.7732, dirF1: 0.8722, dirWgBAcc: 0.7672, dirPgAuroc: 0.8611 },
 ];
 
 export interface PerturbBuildupStep {
@@ -811,7 +811,7 @@ export interface PerturbBuildupStep {
   ours?: boolean;
 }
 
-/** Table 2: Component buildup from Gene prior to full RELAY. */
+/** Component buildup from Gene prior to full PerturbOracle. */
 export const PERTURBATION_BUILDUP: PerturbBuildupStep[] = [
   { step: '01', label: { zh: '基因先验', en: 'Gene prior' }, deF1: 0.8814, deWgBAcc: 0.5000, dirF1: 0.7973, dirWgBAcc: 0.5000 },
   { step: '02', label: { zh: '标签迁移', en: 'Label transfer' }, deF1: 0.8987, deWgBAcc: 0.5598, dirF1: 0.8510, dirWgBAcc: 0.6788 },
@@ -819,7 +819,7 @@ export const PERTURBATION_BUILDUP: PerturbBuildupStep[] = [
   { step: '04', label: { zh: '+ DE 预测头', en: '+ DE head' }, deF1: 0.8990, deWgBAcc: 0.6068, dirF1: 0.8648, dirWgBAcc: 0.7703 },
   { step: '05', label: { zh: '+ 基因均值中心化', en: '+ Gene centering' }, deF1: 0.9016, deWgBAcc: 0.6152, dirF1: 0.8722, dirWgBAcc: 0.7672 },
   { step: '06', label: { zh: '+ 变化幅度特征', en: '+ Magnitude features' }, deF1: 0.9045, deWgBAcc: 0.6228, dirF1: 0.8722, dirWgBAcc: 0.7672 },
-  { step: '07', label: { zh: '+ 标准化效应 (RELAY)', en: '+ Std effect (RELAY)' }, deF1: 0.8941, deWgBAcc: 0.6574, dirF1: 0.8722, dirWgBAcc: 0.7672, ours: true },
+  { step: '07', label: { zh: '+ 标准化效应 (PerturbOracle)', en: '+ Std effect (PerturbOracle)' }, deF1: 0.8941, deWgBAcc: 0.6574, dirF1: 0.8722, dirWgBAcc: 0.7672, ours: true },
 ];
 
 export interface PerturbOodRow {
@@ -837,16 +837,17 @@ export interface PerturbOodRow {
 export const PERTURBATION_OOD: PerturbOodRow[] = [
   { method: 'Source gene prior', nd: 0.9590, up: 0.4845, down: 0.6094, macroF1: 0.6843, deWgBAcc: 0.5000, dirWgBAcc: 0.5000 },
   { method: 'AROMA', nd: 0.9600, up: 0.5700, down: 0.6600, macroF1: 0.7300, deWgBAcc: null, dirWgBAcc: null },
-  { method: 'RELAY', ours: true, nd: 0.9566, up: 0.6243, down: 0.6980, macroF1: 0.7597, deWgBAcc: 0.5933, dirWgBAcc: 0.7333 },
+  { method: 'PerturbOracle', ours: true, nd: 0.9566, up: 0.6243, down: 0.6980, macroF1: 0.7597, deWgBAcc: 0.5933, dirWgBAcc: 0.7333 },
 ];
 
-/** Table 4: Unseen compounds on GeneTAK (Tahoe-100M, 284 train / 95 held-out drugs). */
+/** Unseen compounds on GeneTAK (Tahoe-100M, 284 train / 95 held-out drugs). */
 export const PERTURBATION_DRUG: PerturbMainRow[] = [
   { method: 'Gene prior', paradigm: 'prior', deF1: 0.9196, deWgBAcc: 0.5000, dePgAuroc: 0.5000, dirF1: 0.7894, dirWgBAcc: 0.5000, dirPgAuroc: 0.5000 },
   { method: 'STATE', paradigm: 'continuous', deF1: 0.8298, deWgBAcc: 0.5113, dePgAuroc: 0.5254, dirF1: 0.6475, dirWgBAcc: 0.5337, dirPgAuroc: 0.5561 },
   { method: 'PertOmni', paradigm: 'continuous', deF1: 0.8671, deWgBAcc: 0.5013, dePgAuroc: 0.5422, dirF1: 0.7790, dirWgBAcc: 0.5049, dirPgAuroc: 0.5335 },
   { method: 'VCWorld', paradigm: 'reasoning', deF1: 0.6988, deWgBAcc: 0.5282, dePgAuroc: 0.5297, dirF1: 0.5949, dirWgBAcc: 0.5179, dirPgAuroc: 0.5140 },
-  { method: 'RELAY', paradigm: 'ours', deF1: 0.9179, deWgBAcc: 0.5463, dePgAuroc: 0.6138, dirF1: 0.7828, dirWgBAcc: 0.5574, dirPgAuroc: 0.6284 },
+  { method: 'CellGemma', paradigm: 'continuous', deF1: 0.7633, deWgBAcc: 0.5200, dePgAuroc: 0.5595, dirF1: 0.7495, dirWgBAcc: 0.5224, dirPgAuroc: 0.6058 },
+  { method: 'PerturbOracle', paradigm: 'ours', deF1: 0.9179, deWgBAcc: 0.5463, dePgAuroc: 0.6138, dirF1: 0.7828, dirWgBAcc: 0.5574, dirPgAuroc: 0.6284 },
 ];
 
 /** OpenProblems 3-tissue cell counts (from COSCI_CASE_FILMS[0].data) for donut visualization. */

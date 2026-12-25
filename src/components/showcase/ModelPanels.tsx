@@ -31,7 +31,7 @@ const PARADIGM_COLOR: Record<PerturbParadigm, string> = {
 
 type PerturbBenchMode = 'perturbqa' | 'rpe1' | 'genetak';
 
-/** Cyto.Perturbation (RELAY): framework walkthrough + Taiyi-style multi-chart benchmark board. */
+/** Cyto.Perturbation (PerturbOracle): framework walkthrough + Taiyi-style multi-chart benchmark board. */
 export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
   const zh = lang === 'zh';
   const [ref, inView] = useInView<HTMLDivElement>(false, 0.25);
@@ -74,6 +74,12 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
     } else if (r.method === 'PerturbDiff') {
       dx = 8;
       dy = 4;
+    } else if (r.method === 'CellGemma') {
+      dx = -8;
+      dy = -8;
+    } else if (r.method === 'PertOmni') {
+      dx = 8;
+      dy = 12;
     }
     return {
       id: r.method,
@@ -91,17 +97,17 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
     <div className="space-y-14 sm:space-y-16">
       <ModelIntro
         lang={lang}
-        eyebrow="03 / CYTO.PERTURBATION · RELAY"
+        eyebrow="03 / CYTO.PERTURBATION · PERTURBORACLE"
         name="Cyto.Perturbation"
         tagline={
           zh
-            ? '通过迁移连续响应差异区分未见扰动'
-            : 'Transferring dense response contrasts to distinguish unseen perturbations'
+            ? '面向未见扰动的知识引导、快速且可审计的对比迁移'
+            : 'Knowledge-guided contrast transfer for fast and auditable prediction of unseen perturbations'
         }
         description={
           zh
-            ? '基于知识进行扰动迁移的轻量级预测模型，进一步拆分全局基态响应与基因特异响应，实现全局准确率与基因特异判别能力的同步提升。'
-            : 'A lightweight knowledge-driven transfer model for unseen perturbation prediction that decomposes global baseline responses from gene-specific perturbation signals, jointly improving global accuracy and fine-grained discrimination.'
+            ? '基于生物知识核进行稠密响应对比迁移的轻量级预测模型，在标准 CPU 上数分钟完成训推，同步提升全局准确率与基因内判别力，并支持精确无损的机制归因审计。'
+            : 'A lightweight biological-knowledge contrast transfer model that trains and infers within minutes on CPU, jointly improving global accuracy and within-gene discrimination while enabling exact, auditable mechanistic attribution.'
         }
         subnav={[
           { href: '#perturbation-framework', label: zh ? '模型框架' : 'Framework' },
@@ -165,7 +171,7 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
           <div className="lg:col-span-8">
             <HotspotFigure
               src={PERTURBATION_FIGURE.src}
-              alt={zh ? 'RELAY 响应对比迁移架构图' : 'RELAY response-contrast transfer architecture'}
+              alt={zh ? 'PerturbOracle 响应对比迁移架构图' : 'PerturbOracle response-contrast transfer architecture'}
               width={PERTURBATION_FIGURE.width}
               height={PERTURBATION_FIGURE.height}
               hotspot={PERTURBATION_STAGES[stage].hotspot}
@@ -340,8 +346,8 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
                   meta="ND · Up · Down · Macro-F1"
                   footer={
                     zh
-                      ? 'RPE1 仅提供未扰动对照表达，RELAY 在上调（0.6243）与下调（0.6980）两类驱动 Macro-F1 达到 0.7597。'
-                      : 'RPE1 provides only unperturbed controls; RELAY leads Up (0.6243), Down (0.6980), and Macro-F1 (0.7597).'
+                      ? 'RPE1 仅提供未扰动对照表达，PerturbOracle 在上调（0.6243）与下调（0.6980）两类驱动 Macro-F1 达到 0.7597。'
+                      : 'RPE1 provides only unperturbed controls; PerturbOracle leads Up (0.6243), Down (0.6980), and Macro-F1 (0.7597).'
                   }
                 >
                   <div className="space-y-4">
@@ -356,7 +362,7 @@ export const PerturbationPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
                         <span className="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block" />
-                        RELAY
+                        PerturbOracle
                       </span>
                     </div>
                     <VerticalColumnChart
