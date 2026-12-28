@@ -15,11 +15,11 @@ export const CoScientistPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
         logo="/assets/coscientist/cytoco-logo.png"
         eyebrow="04 / CYTO.COSCIENTIST"
         name="Cyto.CoScientist"
-        tagline={zh ? '面向长程自主生物学研究的 AI 科学家' : 'An AI Scientist for Long-Horizon Autonomous Biological Research'}
+        tagline={zh ? '基于 Re²Act 的自主生命科学研究智能体' : 'Drift-Resistant Autonomous Biological Discovery with Re²Act'}
         description={
           zh
-            ? 'Cyto.CoScientist 采用递归自进化（RSI）开展生物信息学算法开发与开放式多组学研究。系统依据每轮获得的证据与评审意见修订假设、程序和分析方案，并可将研究方法与结果整理为论文初稿。'
-            : 'Cyto.CoScientist uses recursive self-improvement (RSI) to develop bioinformatics algorithms and investigate open-ended multi-omics questions. It revises hypotheses, programs, and analysis plans based on evidence and review feedback from each round, and can draft a manuscript reporting the methods and results.'
+            ? 'Cyto.CoScientist 通过 Re²Act（推理、修订、行动）开展生物信息学算法开发与开放式多组学研究。新证据出现时，智能体可以重启搁置的研究分支，修订假设、程序和分析方案。这种在模型参数固定时持续修订研究决策的过程称为任务内递归自改进（RSI）。'
+            : 'Cyto.CoScientist uses Re²Act (Reason–Revise–Act) to develop bioinformatics algorithms and investigate open-ended multi-omics questions. As evidence changes, the agent can reopen a shelved branch and revise its hypotheses, programs or study design. This enables recursive self-improvement (RSI) within a study while model parameters stay fixed.'
         }
         subnav={[
           { href: '#cosci-architecture', label: zh ? '系统架构' : 'Architecture' },

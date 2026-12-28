@@ -36,18 +36,21 @@ test('model hash parsing accepts only known ids', () => {
   assert.equal(modelIdFromHash('#models'), null);
 });
 
-test('CoScientist separates research decisions, delegated tasks, and trajectory review', () => {
-  assert.deepEqual(COSCI_COMPONENTS.map((c) => c.id), ['agent', 'subagents', 'meta-review', 'search', 'control', 'context', 'skills']);
-  const [agent, subagents, review, , control, context] = COSCI_COMPONENTS;
-  assert.equal(agent.relatedRegions, undefined);
-  assert.equal(subagents.relatedRegions, undefined);
-  assert.ok(review.hotspot.y + review.hotspot.h < agent.hotspot.y);
-  assert.ok(agent.hotspot.y + agent.hotspot.h < subagents.hotspot.y);
+test('Re²Act hotspots follow the two loops, the main agent and the memory row in Fig. 1a', () => {
+  assert.deepEqual(COSCI_COMPONENTS.map((c) => c.id), ['search', 'control', 'context', 'agent', 'subagents', 'meta-review', 'skills']);
+  const [search, control, context, agent, subagents, review, skills] = COSCI_COMPONENTS;
+  assert.ok(search.hotspot.x + search.hotspot.w < agent.hotspot.x);
+  assert.ok(agent.hotspot.x + agent.hotspot.w < control.hotspot.x);
+  assert.ok(review.hotspot.y + review.hotspot.h < search.hotspot.y);
   assert.equal(review.relatedRegions?.length, 1);
   assert.equal(review.relatedRegions?.[0].optional, true);
-  assert.ok(control.hotspot.outline);
-  assert.equal(control.relatedRegions?.length ?? 0, 0);
-  assert.equal(context.relatedRegions?.filter((r) => r.secondary).length, 1);
+  assert.ok(subagents.hotspot.x + subagents.hotspot.w < context.hotspot.x);
+  assert.ok(context.hotspot.x + context.hotspot.w < skills.hotspot.x);
+  for (const loop of [search, control]) {
+    assert.ok(loop.hotspot.y < agent.hotspot.y);
+    assert.ok(loop.hotspot.y + loop.hotspot.h > agent.hotspot.y + agent.hotspot.h);
+    assert.ok(loop.hotspot.y + loop.hotspot.h < context.hotspot.y);
+  }
 });
 
 test('hotspots stay inside their figure', () => {

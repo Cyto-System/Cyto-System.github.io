@@ -20,7 +20,7 @@ export const SHOWCASE_MODELS: ShowcaseModel[] = [
   { id: 'spatial', index: '01', name: 'Cyto.Spatial', release: { zh: 'SUDOKU · 空间基座', en: 'SUDOKU · Spatial' } },
   { id: 'identity', index: '02', name: 'Cyto.Identity', release: { zh: 'scVerity · 开放世界注释', en: 'scVerity · Open-world annotation' } },
   { id: 'perturbation', index: '03', name: 'Cyto.Perturbation', release: { zh: 'PerturbOracle · 扰动迁移', en: 'PerturbOracle · Transfer' } },
-  { id: 'coscientist', index: '04', name: 'Cyto.CoScientist', release: { zh: '案例展示', en: 'Case showcase' } },
+  { id: 'coscientist', index: '04', name: 'Cyto.CoScientist', release: { zh: 'Re²Act · 自主科研', en: 'Re²Act · Discovery' } },
 ];
 
 export const SHOWCASE_HASH_PREFIX = '#model-';
@@ -76,81 +76,75 @@ export interface CoSciComponent {
 
 export const COSCI_COMPONENTS: CoSciComponent[] = [
   {
-    id: 'agent',
-    name: { zh: '主智能体：研究决策', en: 'Main agent: research decisions' },
-    gist: { zh: '选择下一项研究活动，并将具体任务委派给子智能体。', en: 'Selects the next research activity and delegates a specific task to a subagent.' },
-    detail: {
-      zh: '研究活动没有固定顺序。主智能体依据当前证据、评审意见和尚未解决的问题，决定补充证据、延续已有分析或调整研究方向。',
-      en: 'Research activities have no fixed order. The main agent uses current evidence, review feedback, and open questions to decide whether to gather more evidence, extend an analysis, or redirect the investigation.',
-    },
-    hotspot: { x: 15.4, y: 20.4, w: 69.2, h: 7.0 },
-  },
-  {
-    id: 'subagents',
-    name: { zh: '子智能体：研究任务执行', en: 'Subagents: research task execution' },
-    gist: { zh: '在独立上下文中执行受派任务，向主智能体返回结果与支撑记录。', en: 'Execute delegated tasks in isolated contexts and return findings with supporting records to the main agent.' },
-    detail: {
-      zh: '受派任务涵盖五类研究活动：多源证据获取、假设演化与实验设计、算法与程序演化、生物信息学数据分析、科研论文写作。',
-      en: 'Delegated tasks span five research activities: multi-source evidence acquisition, hypothesis evolution and experimental design, algorithm and program evolution, bioinformatics data analysis, and scientific manuscript writing.',
-    },
-    hotspot: { x: 17.6, y: 36.6, w: 31.2, h: 31.6 },
-  },
-  {
-    id: 'meta-review',
-    name: { zh: 'Outer-loop Meta-Review：独立研究评估', en: 'Outer-loop Meta-Review: independent research evaluation' },
-    gist: { zh: '独立回顾多轮研究决策，识别遗漏的证据和反复无效的行动。', en: 'Independently reviews decisions across rounds for overlooked evidence and repeated ineffective actions.' },
-    detail: {
-      zh: 'Meta-Review 模块定期对照研究目标检查决策和执行记录，将需要重新审视的假设或研究方向反馈给主智能体。人类专家可另行提供意见。',
-      en: 'The outer-loop reviewer periodically examines decisions and execution records against the research objective and flags assumptions or directions for the main agent to reconsider. Human experts may provide additional feedback.',
-    },
-    hotspot: { x: 17.7, y: 7.3, w: 31.2, h: 7.6 },
-    relatedRegions: [{ x: 51.1, y: 7.3, w: 31.2, h: 7.6, optional: true }],
-  },
-  {
     id: 'search',
-    name: { zh: '显式搜索空间与候选演化', en: 'Explicit search spaces and candidate evolution' },
-    gist: { zh: '分支选择决定延续哪个候选，评审反馈指导如何修订。', en: 'Branch selection determines which candidate to extend; review guides its revision.' },
+    name: { zh: '演化循环', en: 'Evolution loop' },
+    gist: { zh: '并行保留多条研究路径，重新评估搁置的分支。', en: 'Keep competing paths open and reassess shelved branches.' },
     detail: {
-      zh: '修订假设、程序或分析方案会生成新版本，并保留其与原版本的关联。新证据也可更新对已有版本的评价，而不改写其内容。',
-      en: 'Revising a hypothesis, program, or analysis plan produces a new version linked to its parent. New evidence can also update the assessment of an existing version without altering its content.',
+      zh: '智能体在对话之外记录每个假设或程序的版本及其来源。新证据可以改变候选方案的排序，让先前搁置的分支重新进入研究。',
+      en: 'The agent tracks each hypothesis or program and its parent outside the conversation. New evidence can change the ranking and bring a previously shelved branch back into consideration.',
     },
-    hotspot: { x: 1.0, y: 72.6, w: 29.4, h: 26.6 },
+    hotspot: { x: 16.7, y: 27.2, w: 28.4, h: 40.6 },
   },
   {
     id: 'control',
-    name: { zh: '基于证据的执行控制与研究监督', en: 'Evidence-based execution control and research supervision' },
-    gist: { zh: '行动前核对前提，行动后评审结果，研究结束前逐项核对目标。', en: 'Checks prerequisites before acting, reviews results afterward, and verifies objective coverage before concluding.' },
+    name: { zh: '审计循环', en: 'Audit loop' },
+    gist: { zh: '核查执行前提、结果可信度和研究目标完成情况。', en: 'Check prerequisites, results and coverage of the research goal.' },
     detail: {
-      zh: '缺少必要输入或前置评审时，行动暂缓执行。分层评审（R0–R4）界定结果能支持哪些结论；完成判定则核查证据和已评审产出是否覆盖研究目标。',
-      en: 'An action is held if required inputs or prior reviews are missing. Layered review (R0–R4) defines what each result supports; the completion check verifies whether the evidence and reviewed deliverables cover the research objectives.',
+      zh: '独立审计通过 R0–R4 分层评审识别数据泄漏和混杂因素。即使分数很高，有缺陷的方案也可能被否决。有充分证据的阴性结果则可保留。',
+      en: 'Independent review at levels R0–R4 checks for data leakage and confounding. It can reject a high-scoring but flawed model and retain a well-supported negative result.',
     },
-    // One L-shaped outline follows the two gates and the review panel in Fig. 1a.
-    hotspot: {
-      x: 17.9, y: 29.5, w: 64.4, h: 38.6,
-      outline: 'M17.9 29.5 H82.3 V68.1 H51.2 V35 H17.9 Z',
-    },
+    hotspot: { x: 54.9, y: 27.2, w: 28.4, h: 40.6 },
   },
   {
     id: 'context',
-    name: { zh: '长程研究状态与经验复用', en: 'Long-horizon research state and experience reuse' },
-    gist: { zh: '局部任务在独立上下文中运行，但其证据与经验会被持久保留，供后续决策复用。', en: 'Local tasks run in isolated contexts, while their evidence and findings persist for later decisions.' },
+    name: { zh: '回溯式上下文修订', en: 'Retroactive context revision' },
+    gist: { zh: '保留原始证据，更新被推翻的判断。', en: 'Preserve the evidence and update superseded conclusions.' },
     detail: {
-      zh: '研究时间线记录哪些判断已修正、哪些问题尚待解决。分层记忆将研究层面的综合判断（L3）连接到各次尝试的发现与经验（L2），并向下追溯至数据、代码和评审记录（L1）。',
-      en: 'A revisable timeline tracks revised interpretations and unresolved questions. Hierarchical memory links study-level synthesis (L3) to findings from individual attempts (L2) and traces back to primary records—data, code, and reviews (L1).',
+      zh: '当复核推翻早期结论时，智能体会修订时间线上的相关步骤，并从 L2–L3 工作记忆中清除失效判断。L1 档案中的数据、代码和评审记录保持不变。',
+      en: 'When review overturns a finding, the agent revises the affected timeline entries and removes the outdated claim from L2–L3 working memory. The L1 archive preserves the original data, code and reviews.',
     },
-    hotspot: { x: 30.9, y: 72.8, w: 44.4, h: 26.3 },
-    // Only the “subagents in isolated contexts” label within Research activities.
-    relatedRegions: [{ x: 23.7, y: 49.95, w: 16.9, h: 2.45, secondary: true }],
+    hotspot: { x: 31.6, y: 70.8, w: 42.5, h: 25.6 },
+  },
+  {
+    id: 'agent',
+    name: { zh: '主智能体', en: 'Main agent' },
+    gist: { zh: '依据证据和审计意见决定下一步行动。', en: 'Choose the next action using evidence and review feedback.' },
+    detail: {
+      zh: '主智能体协调演化与审计循环。它可以继续分析、补充证据，或返回较早的决策点重新设计研究。',
+      en: 'The main agent coordinates the two loops. It can continue an analysis, seek additional evidence or return to an earlier decision to redesign the study.',
+    },
+    hotspot: { x: 45.9, y: 41.9, w: 8.2, h: 14.7 },
+  },
+  {
+    id: 'subagents',
+    name: { zh: '研究子智能体', en: 'Research subagents' },
+    gist: { zh: '在独立上下文中执行任务并返回摘要。', en: 'Run tasks in separate contexts and return summaries.' },
+    detail: {
+      zh: '子智能体分别执行证据检索、编程、组学分析、评议与写作。主智能体收到简明摘要，并可追溯到支撑结果的原始记录。',
+      en: 'Subagents retrieve evidence, write code, analyze omics data, critique findings and draft manuscripts. Their summaries link the main agent back to supporting records.',
+    },
+    hotspot: { x: 2.6, y: 70.8, w: 28.7, h: 25.6 },
+  },
+  {
+    id: 'meta-review',
+    name: { zh: '外层元审查', en: 'Outer-loop meta-review' },
+    gist: { zh: '检查多轮决策是否偏离研究目标。', en: 'Check whether the investigation has drifted off course.' },
+    detail: {
+      zh: '独立审查者回顾多轮决策，识别遗漏的证据和反复无效的尝试。在脓毒症研究中，元审查促使智能体从单次采血转向同一患者的纵向比较。人类专家也可参与评审。',
+      en: 'A separate reviewer looks for missing evidence and repeated failures. In the sepsis study, this prompted a shift from single blood draws to changes within patients over time. Human expert review is optional.',
+    },
+    hotspot: { x: 18.6, y: 9.3, w: 30.1, h: 8.4 },
+    relatedRegions: [{ x: 51.3, y: 9.3, w: 30.1, h: 8.4, optional: true }],
   },
   {
     id: 'skills',
-    name: { zh: '研究技能的发现与整合', en: 'Research skill discovery and integration' },
-    gist: { zh: '按需检索并组合分析方法，再根据执行结果与评审意见持续改进。', en: 'Retrieves and combines analytical procedures as needed, then refines them using execution results and review feedback.' },
+    name: { zh: '研究技能检索与更新', en: 'Skill retrieval and revision' },
+    gist: { zh: '按需选择方法，检验修订后的流程。', en: 'Select methods for the task and test revisions.' },
     detail: {
-      zh: '主智能体优先检索本地方法库；已有方法不足时，再查找外部资源。修订后的方法经过检验，才在后续研究中复用。',
-      en: 'The main agent searches the local skill library first and consults external sources when local procedures are insufficient. It tests revised procedures before reusing them later in the study.',
+      zh: '主智能体先检索本地方法库，必要时再查找外部资源。它根据执行结果与评审意见调整流程，检验后再复用。',
+      en: 'The agent searches local methods first and consults external sources as needed. It adapts procedures using results and reviews, then tests the revised steps before reusing them.',
     },
-    hotspot: { x: 75.8, y: 72.6, w: 23.2, h: 26.6 },
+    hotspot: { x: 74.5, y: 70.8, w: 22.9, h: 25.6 },
   },
 ];
 
@@ -388,8 +382,8 @@ export const COSCI_CASE_FILMS: CoSciCaseFilm[] = [
       { value: '24', label: { zh: '元评审后第二轮假设数', en: 'Round-2 hypotheses after meta-review' } },
     ],
     significance: {
-      zh: '两批数据都有反例：APOA1 不低时，两种蛋白也可能都高，于是改用配对样本。苯丙氨酸在存活与死亡两组平均都下降。',
-      en: 'Both cohorts had counterexamples — even without low APOA1 both proteins could be high — so the study moved to paired samples. Phenylalanine fell on average in survivors and non-survivors alike.',
+      zh: '两个队列中，APOA1 相对保留时，S100A8 和 S100A9 仍可同时升高。第二轮改用配对样本。相对另外 19 种氨基酸，苯丙氨酸在两组中平均均下降，组间差异仍不确定。',
+      en: 'Both S100A8 and S100A9 could be high with relatively preserved APOA1. In paired samples, phenylalanine declined on average in both groups relative to 19 other amino acids. The difference between groups remained uncertain.',
     },
     boundary: {
       zh: '另查 9 个来源均无配对测量与结局；这是下一次研究的线索，不能用于判断谁会死亡。',
@@ -443,8 +437,8 @@ export const COSCI_CASE_FILMS: CoSciCaseFilm[] = [
       { value: 'q 0.0091', label: { zh: '13 位患者', en: '13 patients' } },
     ],
     significance: {
-      zh: '三位患者血浆 MMP8 都偏高，但上游偏低的检测各不相同：DNA 甲基化、染色质可及性、GFI1 表达。智能体撤回了染色质接触的主张，只保留两种血液检测指向同一 SMAD3 区域。',
-      en: 'Three patients shared high plasma MMP8 but differed upstream — DNA methylation, chromatin accessibility, GFI1 expression. The agent withdrew a chromatin-contact claim and kept only the shared SMAD3 region.',
+      zh: '三名 CP6B 变异携带者的血浆 MMP8 均偏高。复核发现，记录只显示基因组区间重叠或同一供者的配对测量。智能体据此撤回了染色质物理接触的推断。',
+      en: 'Three CP6B variant carriers had elevated plasma MMP8. Review found only overlapping genomic intervals or measurements from the same donor. The agent withdrew its claim of physical chromatin contact.',
     },
     boundary: { zh: 'SMAD3 线索需在新患者中复查，目前不能用于诊断。', en: 'The SMAD3 lead needs new patients; it is not diagnostic.' },
   },

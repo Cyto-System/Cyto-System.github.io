@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CYTO_MODULES,
+  CYTO_REPOS,
   CYTO_BENCHMARK_SUITES,
   PERTURBATION_SCENARIOS,
   filterCytoModules,
@@ -17,6 +18,14 @@ test('CYTO_MODULES covers all 7 modules across 3 tiers (5 published in main tabl
   const inDev = CYTO_MODULES.filter((m) => !m.inMainTable);
   assert.equal(mainTable.length, 5);
   assert.equal(inDev.length, 2);
+});
+
+test('CoScientist links to the public repository and unversioned report', () => {
+  const model = CYTO_MODULES.find((m) => m.id === 'cyto-coscientist');
+  assert.equal(model?.reportUrl, 'https://arxiv.org/abs/2611.37495');
+  assert.equal(model?.repoSlug, 'Cyto.CoScientist');
+  const repo = CYTO_REPOS.find((r) => r.slug === model?.repoSlug);
+  assert.equal(repo?.quickstartCmd, 'git clone https://github.com/Cyto-System/Cyto.CoScientist.git');
 });
 
 test('filterCytoModules filters accurately by tier, availability, and search query', () => {

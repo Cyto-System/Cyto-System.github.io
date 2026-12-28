@@ -29,7 +29,7 @@ export const CoSciResults: React.FC<{ lang: Lang }> = ({ lang }) => {
               preview: 'luad-benchmark.png', original: 'luad-table-s6.png',
               source: zh ? '查看生存预测基准比较（补充表 S6）' : 'View survival prediction benchmarks (Table S6)',
               alt: zh ? 'Harrell C 指数（越高越好）：匹配复现的 DeepProg 为 0.5950，Cyto.CoScientist 为 0.6458。' : 'Harrell’s C-index (higher is better): matched DeepProg 0.5950, Cyto.CoScientist 0.6458.',
-              result: zh ? '在相同的 336 人训练集和 84 人评估集上，Cyto.CoScientist 的 C 指数为 0.6458，比匹配复现的 DeepProg（0.5950）高 0.0508。' : 'On the same 336-patient training and 84-patient evaluation split, Cyto.CoScientist achieved a C-index of 0.6458 versus 0.5950 for matched DeepProg, an absolute gain of 0.0508.',
+              result: zh ? '在相同的 336 人训练集和 84 人评估集上，Cyto.CoScientist 的 C 指数为 0.6458，比匹配复现的 DeepProg（0.5950）高 0.0508。评估集的得分参与了模型选择，仍需在独立队列验证。' : 'On the same split of 336 training and 84 evaluation patients, the C-index reached 0.6458, up 0.0508 from matched DeepProg (0.5950). Scores on the evaluation split informed model selection. External validation remains open.',
             },
           ].map(({ title, original, source, preview, alt, result }) => (
             <article key={preview} className="flex flex-col gap-3 rounded-xl border border-emerald-950/10 bg-white p-5">
@@ -55,7 +55,7 @@ export const CoSciResults: React.FC<{ lang: Lang }> = ({ lang }) => {
               original: 'fig3_sepsis_round2_findings.png',
               caption: zh ? '同一患者第 1 天至第 7 天的苯丙氨酸变化' : 'Day 1 to day 7 phenylalanine changes within patients',
               title: zh ? '脓毒症死亡风险' : 'Sepsis mortality',
-              finding: zh ? '研究从单次采血转向同一患者第 1 天与第 7 天的配对比较。以另外 19 种氨基酸为参照，苯丙氨酸的相对水平在存活组和死亡组平均均有下降，但死亡组降幅较小。' : 'The analysis shifted from single blood draws to changes within patients from day 1 to day 7. Relative to 19 other amino acids, phenylalanine fell on average in both outcome groups, but less in non-survivors.',
+              finding: zh ? '在 20 名患者第 1 天与第 7 天的配对样本中，以另外 19 种氨基酸为参照，苯丙氨酸的相对水平在死亡组和存活组平均均下降。死亡组降幅较小，但组间差异的 95% 置信区间包含零。' : 'In paired day 1 and day 7 samples from 20 patients, phenylalanine declined on average in both groups relative to 19 other amino acids. The decline was smaller in non-survivors, but the 95% confidence interval for the difference included zero.',
               nextStep: zh ? '在独立脓毒症队列中，利用第 1 天和第 7 天的配对血浆样本，检验 28 天内死亡患者的苯丙氨酸相对降幅是否小于存活患者。' : 'Use paired day 1 and day 7 plasma samples from an independent sepsis cohort to test whether the relative decline in phenylalanine is smaller in patients who die within 28 days than in survivors.',
             },
             {
@@ -64,7 +64,7 @@ export const CoSciResults: React.FC<{ lang: Lang }> = ({ lang }) => {
               original: 'fig1_escc_bcell_decoupling.png',
               caption: zh ? '记忆 B 细胞比例变化与状态内 TOP2A 表达' : 'Memory B-cell proportions and within-state TOP2A expression',
               title: zh ? '食管鳞癌淋巴结转移' : 'Lymph node metastasis in esophageal squamous cell carcinoma',
-              finding: zh ? '12 例患者的配对淋巴结比较显示，转移淋巴结中记忆 B 细胞总体占比下降，而在记忆 B 细胞内部，10 名可评估患者的 TOP2A 表达均升高；同时，B 细胞标签下检出的 CXCL13 升高多伴随 T 细胞标志物共检出，其细胞来源尚不明确。' : 'In paired lymph nodes from 12 patients, the memory B-cell proportion fell overall in metastatic nodes, while TOP2A expression within memory B cells rose in all 10 evaluable patients. Meanwhile, elevated CXCL13 captured under B-cell labels frequently co-detected T-cell markers, leaving its cellular origin unresolved.',
+              finding: zh ? '在 12 名患者的配对淋巴结中，转移灶的记忆 B 细胞占比平均低 17.0 个百分点。10 名可评估患者的记忆 B 细胞内 TOP2A 表达均升高。多数标注为 B 细胞的 CXCL13 阳性细胞也带有 T 细胞标志，信号来源仍待确认。' : 'Across 12 paired comparisons, the memory B-cell share averaged 17.0 percentage points lower in metastatic nodes. TOP2A expression within memory B cells rose in all 10 evaluable pairs. Most CXCL13-positive cells labeled as B cells also carried T-cell markers, leaving the cellular source uncertain.',
               nextStep: zh ? '在同一患者的配对淋巴结切片上原位定位 CXCL13 RNA，依据细胞边界区分信号来自 B 细胞还是邻近细胞。' : 'Localize CXCL13 RNA in paired lymph node sections from the same patient and use cell boundaries to distinguish transcripts in B cells from those in neighboring cells.',
             },
             {
@@ -73,7 +73,7 @@ export const CoSciResults: React.FC<{ lang: Lang }> = ({ lang }) => {
               original: 'fig1_anzhen_single_dual_smad3.png',
               caption: zh ? '13 例患者中 SMAD3 区域的甲基化与染色质可及性' : 'SMAD3 methylation and chromatin accessibility across 13 cases',
               title: zh ? '急性主动脉夹层五组学研究' : 'Five-omics analysis of acute aortic dissection',
-              finding: zh ? '在跨样本材料的 48 对预设指标中，仅 SMAD3 区域在 13 例患者中呈现一致的负相关：血浆游离 DNA 甲基化越高，外周血单个核细胞的染色质可及性越低。此外，GFI1 启动子注释区域 CP6B 虽在 3 例携带者中呈现五组学候选关联，但其余 15 名参与者的基因型未知。' : 'Of 48 prespecified cross-material pairs, only the SMAD3 region showed a consistent inverse association across 13 cases: higher plasma cell-free DNA methylation tracked with lower chromatin accessibility in peripheral blood mononuclear cells. Separately, the GFI1 promoter-annotated region CP6B emerged as a five-omics candidate in 3 carriers, but genotypes were unknown in the remaining 15 participants.',
+              finding: zh ? '在 13 名患者中，SMAD3 区域的血浆游离 DNA 甲基化与外周血单个核细胞染色质可及性呈负相关（ρ = −0.841，48 项比较校正后 q = 0.0091）。这一跨材料关联尚无法确定细胞内的调控机制。另有 3 人携带 CP6B 变异，其余 15 人的基因型未知。' : 'Across 13 cases, plasma cell-free DNA methylation at SMAD3 correlated inversely with chromatin accessibility in peripheral blood mononuclear cells (ρ = −0.841, q = 0.0091 across 48 comparisons). This leaves the cellular mechanism unresolved. Three participants carried a CP6B variant and the other 15 had unknown genotypes.',
               nextStep: zh ? '在独立主动脉夹层队列中检验 SMAD3 区域甲基化与染色质可及性的负相关。另对原队列全体参与者完成 CP6B 分型，再评估其等位基因效应。' : 'Test whether the inverse association between SMAD3 methylation and chromatin accessibility replicates in an independent aortic dissection cohort. Genotype CP6B in all participants in the original cohort before assessing allelic effects.',
             },
           ].map(({ title, finding, nextStep, preview, original, panel, caption }) => (

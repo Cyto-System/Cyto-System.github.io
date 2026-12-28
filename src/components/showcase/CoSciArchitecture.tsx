@@ -21,7 +21,8 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
         id="cosci-architecture"
         index="01"
         kicker="THE ARCHITECTURE"
-        title={zh ? 'Cyto.CoScientist 系统架构' : 'Cyto.CoScientist Architecture'}
+        title={zh ? 'Re²Act 系统架构' : 'Re²Act Harness'}
+        accent={zh ? '演化与审计双循环、回溯式上下文修订' : 'Drift-Resistant Evolution-Audit Dual Loop and Retroactive Context Revision'}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -61,10 +62,11 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
 
         <div className="lg:col-span-8 space-y-4">
           <HotspotFigure
-            src="/assets/coscientist/cycle-a.png"
-            alt={zh ? 'Cyto.CoScientist 系统架构图' : 'Cyto.CoScientist architecture'}
-            width={2400}
-            height={1490}
+            src="/assets/coscientist/cycle-a.png?re2act"
+            alt={zh ? 'Re²Act 主智能体协调左右两侧的演化与审计循环，下方的时间线与分层记忆支持回溯修订。' : 'The Re²Act main agent coordinates the evolution and audit loops above a revisable timeline and hierarchical memory.'}
+            caption={zh ? '图 1a · Re²Act' : 'Fig. 1a · Re²Act'}
+            width={2700}
+            height={1690}
             hotspot={current.hotspot}
             outlined
             relatedRegions={current.relatedRegions}

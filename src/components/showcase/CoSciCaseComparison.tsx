@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Lang } from '../../lib/cytoDomain';
 
-// Research objectives and data follow the Experiments table in the showcase README.
+// Research objectives and data follow Section 4 of the CoScientist report.
 const groups = [
   {
     name: { zh: '生物信息学算法开发', en: 'Bioinformatics algorithm development' },
@@ -26,7 +26,7 @@ const groups = [
       {
         name: { zh: '脓毒症死亡风险', en: 'Sepsis mortality' },
         type: { zh: '开放式假设探索与跨队列研究', en: 'Hypothesis development across cohorts' },
-        data: { zh: 'Cyto.CoScientist 自主检索并评估公开队列。', en: 'Cyto.CoScientist independently identified and assessed public cohorts.' },
+        data: { zh: '以给定的 CMAISE 队列为起点，智能体自主检索并评估其他公开队列。', en: 'Starting with the supplied CMAISE cohort, the agent identified and assessed additional public cohorts.' },
         goal: { zh: '在不预设感染来源与机制的条件下，提出与死亡风险相关的可测量分子变化假设，并设计可将其与疾病严重程度、治疗等替代解释区分开的预测。', en: 'With infection source and mechanism left open, propose measurable molecular changes associated with mortality and predictions that distinguish them from disease severity or treatment effects.' },
       },
       {
