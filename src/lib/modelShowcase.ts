@@ -74,6 +74,17 @@ export interface CoSciComponent {
   relatedRegions?: CoSciRegion[];
 }
 
+// Figure 1a uses a 1350 × 845 SVG viewBox. Leave a small gap outside each border.
+function figure1aRegion(x: number, y: number, width: number, height: number): Hotspot {
+  const pad = 3;
+  return {
+    x: ((x - pad) / 1350) * 100,
+    y: ((y - pad) / 845) * 100,
+    w: ((width + 2 * pad) / 1350) * 100,
+    h: ((height + 2 * pad) / 845) * 100,
+  };
+}
+
 export const COSCI_COMPONENTS: CoSciComponent[] = [
   {
     id: 'search',
@@ -83,7 +94,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '智能体在对话之外记录每个假设或程序的版本及其来源。新证据可以改变候选方案的排序，让先前搁置的分支重新进入研究。',
       en: 'The agent tracks each hypothesis or program and its parent outside the conversation. New evidence can change the ranking and bring a previously shelved branch back into consideration.',
     },
-    hotspot: { x: 16.7, y: 27.2, w: 28.4, h: 40.6 },
+    hotspot: figure1aRegion(244, 232, 378, 337),
   },
   {
     id: 'control',
@@ -93,7 +104,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '独立审计通过 R0–R4 分层评审识别数据泄漏和混杂因素。即使分数很高，有缺陷的方案也可能被否决。有充分证据的阴性结果则可保留。',
       en: 'Independent review at levels R0–R4 checks for data leakage and confounding. It can reject a high-scoring but flawed model and retain a well-supported negative result.',
     },
-    hotspot: { x: 54.9, y: 27.2, w: 28.4, h: 40.6 },
+    hotspot: figure1aRegion(728, 232, 378, 337),
   },
   {
     id: 'context',
@@ -103,7 +114,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '当复核推翻早期结论时，智能体会修订时间线上的相关步骤，并从 L2–L3 工作记忆中清除失效判断。L1 档案中的数据、代码和评审记录保持不变。',
       en: 'When review overturns a finding, the agent revises the affected timeline entries and removes the outdated claim from L2–L3 working memory. The L1 archive preserves the original data, code and reviews.',
     },
-    hotspot: { x: 31.6, y: 70.8, w: 42.5, h: 25.6 },
+    hotspot: figure1aRegion(433, 615, 573, 209),
   },
   {
     id: 'agent',
@@ -113,7 +124,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '主智能体协调演化与审计循环。它可以继续分析、补充证据，或返回较早的决策点重新设计研究。',
       en: 'The main agent coordinates the two loops. It can continue an analysis, seek additional evidence or return to an earlier decision to redesign the study.',
     },
-    hotspot: { x: 45.9, y: 41.9, w: 8.2, h: 14.7 },
+    hotspot: figure1aRegion(630, 353, 90, 90),
   },
   {
     id: 'subagents',
@@ -123,7 +134,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '子智能体分别执行证据检索、编程、组学分析、评议与写作。主智能体收到简明摘要，并可追溯到支撑结果的原始记录。',
       en: 'Subagents retrieve evidence, write code, analyze omics data, critique findings and draft manuscripts. Their summaries link the main agent back to supporting records.',
     },
-    hotspot: { x: 2.6, y: 70.8, w: 28.7, h: 25.6 },
+    hotspot: figure1aRegion(40, 615, 381, 209),
   },
   {
     id: 'meta-review',
@@ -133,8 +144,8 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '独立审查者回顾多轮决策，识别遗漏的证据和反复无效的尝试。在脓毒症研究中，元审查促使智能体从单次采血转向同一患者的纵向比较。人类专家也可参与评审。',
       en: 'A separate reviewer looks for missing evidence and repeated failures. In the sepsis study, this prompted a shift from single blood draws to changes within patients over time. Human expert review is optional.',
     },
-    hotspot: { x: 18.6, y: 9.3, w: 30.1, h: 8.4 },
-    relatedRegions: [{ x: 51.3, y: 9.3, w: 30.1, h: 8.4, optional: true }],
+    hotspot: figure1aRegion(254, 82, 406, 60),
+    relatedRegions: [{ ...figure1aRegion(690, 82, 406, 60), optional: true }],
   },
   {
     id: 'skills',
@@ -144,7 +155,7 @@ export const COSCI_COMPONENTS: CoSciComponent[] = [
       zh: '主智能体先检索本地方法库，必要时再查找外部资源。它根据执行结果与评审意见调整流程，检验后再复用。',
       en: 'The agent searches local methods first and consults external sources as needed. It adapts procedures using results and reviews, then tests the revised steps before reusing them.',
     },
-    hotspot: { x: 74.5, y: 70.8, w: 22.9, h: 25.6 },
+    hotspot: figure1aRegion(1018, 615, 292, 209),
   },
 ];
 
