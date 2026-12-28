@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, FileText, Github, Maximize2, X } from 'lucide-react';
 import type { Lang } from '../../lib/cytoDomain';
 import type { CoSciRegion } from '../../lib/modelShowcase';
@@ -248,6 +248,30 @@ export const BarChart: React.FC<{
   );
 };
 
+/** Soften only the veil, keeping the original text, arrows and borders sharp. */
+function FigureSpotlight({ regions }: { regions: CoSciRegion[] }) {
+  const id = useId();
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"
+      className="absolute inset-0 w-full h-full pointer-events-none">
+      <defs>
+        <filter id={`${id}-soft`} filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+          <feGaussianBlur stdDeviation="0.8 1.28" />
+        </filter>
+        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="white" />
+          <g fill="black" filter={`url(#${id}-soft)`}>
+            {regions.map(({ x, y, w, h, optional }, i) => (
+              <rect key={i} x={x} y={y} width={w} height={h} rx="1.2" ry="1.92" opacity={optional ? 0.65 : 1} />
+            ))}
+          </g>
+        </mask>
+      </defs>
+      <rect width="100" height="100" fill="white" opacity="0.58" mask={`url(#${id})`} />
+    </svg>
+  );
+}
+
 interface HotspotFigureProps {
   src: string;
   alt: string;
@@ -255,15 +279,15 @@ interface HotspotFigureProps {
   height: number;
   hotspot?: CoSciRegion | null;
   relatedRegions?: CoSciRegion[];
-  outlined?: boolean;
+  spotlight?: boolean;
   lang: Lang;
   caption?: string;
 }
 
 /** Figure with an optional highlighted region (everything else dimmed) and a zoom button. */
-export const HotspotFigure: React.FC<HotspotFigureProps> = ({ src, alt, width, height, hotspot, relatedRegions, outlined = false, lang, caption }) => {
+export const HotspotFigure: React.FC<HotspotFigureProps> = ({ src, alt, width, height, hotspot, relatedRegions, spotlight = false, lang, caption }) => {
   const [zoom, setZoom] = useState(false);
-  const regions: CoSciRegion[] | null = hotspot && (outlined || hotspot.outline || relatedRegions?.length) ? [hotspot, ...(relatedRegions ?? [])] : null;
+  const regions = hotspot && spotlight ? [hotspot, ...(relatedRegions ?? [])] : null;
   return (
     <figure className="bg-white rounded-2xl border border-emerald-950/[0.09] shadow-[0_1px_2px_rgba(6,78,59,0.04),0_18px_42px_-28px_rgba(6,78,59,0.2)] p-3 sm:p-4 lg:p-5">
       <div className="relative overflow-hidden rounded-xl bg-white">
@@ -277,20 +301,7 @@ export const HotspotFigure: React.FC<HotspotFigureProps> = ({ src, alt, width, h
           className="block w-full h-auto select-none"
           draggable={false}
         />
-        {regions && (
-          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none">
-            <path fill="rgba(244, 250, 246, 0.56)" fillRule="evenodd" d={
-              'M0 0H100V100H0Z ' + regions.map(({ x, y, w, h, outline }) => outline ?? `M${x} ${y}h${w}v${h}h-${w}Z`).join(' ')
-            } />
-            <g className="stroke-emerald-600" fill="none">
-              {regions.map(({ x, y, w, h, optional, secondary, outline }, i) => outline ? (
-                <path key={i} d={outline} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              ) : (
-                <rect key={i} x={x} y={y} width={w} height={h} rx={secondary ? 0.3 : 0.9} ry={secondary ? 0.4 : 1.5} strokeWidth={secondary ? 1 : 2} strokeDasharray={optional ? '5 3' : undefined} vectorEffect="non-scaling-stroke" />
-              ))}
-            </g>
-          </svg>
-        )}
+        {regions && <FigureSpotlight regions={regions} />}
         {hotspot && !regions && (
           <div
             aria-hidden="true"

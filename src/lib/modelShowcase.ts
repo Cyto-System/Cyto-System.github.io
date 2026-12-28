@@ -63,7 +63,7 @@ export interface Hotspot {
 // gist = what the component contains; detail = what it is for. They must not overlap.
 // ---------------------------------------------------------------------------
 
-export type CoSciRegion = Hotspot & { optional?: boolean; secondary?: boolean; outline?: string };
+export type CoSciRegion = Hotspot & { optional?: boolean };
 
 export interface CoSciComponent {
   id: string;

@@ -68,7 +68,7 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
             width={2700}
             height={1690}
             hotspot={current.hotspot}
-            outlined
+            spotlight
             relatedRegions={current.relatedRegions}
             lang={lang}
           />
