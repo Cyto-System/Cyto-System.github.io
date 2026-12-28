@@ -1,22 +1,15 @@
 import React, { useState } from 'react';
 import type { Lang } from '../../lib/cytoDomain';
 import { COSCI_COMPONENTS } from '../../lib/modelShowcase';
-import { EyebrowHeading, HotspotFigure, prefersReducedMotion, useAutoStep, useInView } from './shared';
+import { EyebrowHeading, HotspotFigure } from './shared';
 
 export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
   const zh = lang === 'zh';
-  const [wrapRef, inView] = useInView<HTMLDivElement>(false, 0.2);
-  const [userPicked, setUserPicked] = useState(false);
-  const [active, setActive] = useAutoStep(COSCI_COMPONENTS.length, 3800, inView && !userPicked && !prefersReducedMotion());
-  const current = COSCI_COMPONENTS[active];
-
-  const pick = (idx: number) => {
-    setUserPicked(true);
-    setActive(idx);
-  };
+  const [active, setActive] = useState<number | null>(null);
+  const current = active === null ? null : COSCI_COMPONENTS[active];
 
   return (
-    <div ref={wrapRef} className="space-y-8">
+    <div className="space-y-8">
       <EyebrowHeading
         id="cosci-architecture"
         index="01"
@@ -33,8 +26,7 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
                 <button
                   type="button"
                   aria-pressed={idx === active}
-                  onClick={() => pick(idx)}
-                  onMouseEnter={() => pick(idx)}
+                  onClick={() => setActive((previous) => previous === idx ? null : idx)}
                   className={`relative w-full text-left flex gap-3 px-3 py-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                     idx === active
                       ? 'bg-white border-emerald-600/35 shadow-[0_6px_18px_-12px_rgba(5,150,105,0.35)]'
@@ -67,9 +59,9 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
             caption={zh ? '图 1a · Re²Act' : 'Fig. 1a · Re²Act'}
             width={2700}
             height={1690}
-            hotspot={current.hotspot}
+            hotspot={current?.hotspot}
             spotlight
-            relatedRegions={current.relatedRegions}
+            relatedRegions={current?.relatedRegions}
             lang={lang}
           />
           <div
@@ -77,8 +69,14 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
             aria-live="polite"
           >
             <p className="text-[13px] leading-[1.68] text-slate-600">
-              <span className="font-semibold text-[#0C261B] mr-2">{current.name[lang]}</span>
-              {current.detail[lang]}
+              {current ? (
+                <>
+                  <span className="font-semibold text-[#0C261B] mr-2">{current.name[lang]}</span>
+                  {current.detail[lang]}
+                </>
+              ) : zh
+                ? '点击任一组件，查看它在图中的位置和作用。再次点击同一组件可恢复全图。'
+                : 'Select a component to see where it fits and what it does. Select it again to restore the full view.'}
             </p>
           </div>
         </div>
