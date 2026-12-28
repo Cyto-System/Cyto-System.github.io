@@ -1,12 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../../lib/cytoDomain';
 import { COSCI_COMPONENTS } from '../../lib/modelShowcase';
 import { EyebrowHeading, HotspotFigure } from './shared';
 
 export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
   const zh = lang === 'zh';
-  const [active, setActive] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const selectedButton = useRef<HTMLButtonElement>(null);
+  const active = hovered ?? selected;
   const current = active === null ? null : COSCI_COMPONENTS[active];
+
+  // Touch and keyboard users can dismiss a preview without hovering.
+  useEffect(() => {
+    if (selected === null) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if (!selectedButton.current?.contains(event.target as Node)) setSelected(null);
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [selected]);
 
   return (
     <div className="space-y-8">
@@ -25,8 +38,27 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
               <li key={c.id}>
                 <button
                   type="button"
-                  aria-pressed={idx === active}
-                  onClick={() => setActive((previous) => previous === idx ? null : idx)}
+                  ref={idx === selected ? selectedButton : null}
+                  aria-pressed={idx === selected}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== 'mouse') return;
+                    setSelected(null);
+                    setHovered(idx);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === 'mouse') setHovered(null);
+                  }}
+                  onClick={() => {
+                    if (hovered === idx) return;
+                    setHovered(null);
+                    setSelected((previous) => previous === idx ? null : idx);
+                  }}
+                  onBlur={() => {
+                    if (selected === idx) setSelected(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') setSelected(null);
+                  }}
                   className={`relative w-full text-left flex gap-3 px-3 py-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                     idx === active
                       ? 'bg-white border-emerald-600/35 shadow-[0_6px_18px_-12px_rgba(5,150,105,0.35)]'
@@ -75,8 +107,8 @@ export const CoSciArchitecture: React.FC<{ lang: Lang }> = ({ lang }) => {
                   {current.detail[lang]}
                 </>
               ) : zh
-                ? '点击任一组件，查看它在图中的位置和作用。再次点击同一组件可恢复全图。'
-                : 'Select a component to see where it fits and what it does. Select it again to restore the full view.'}
+                ? '鼠标悬停在按钮上可查看组件，移开即恢复全图。触屏上轻点查看，再点一次恢复。'
+                : 'Hover over a button to highlight a component. Move away to reset. On touchscreens, tap to highlight and tap again to reset.'}
             </p>
           </div>
         </div>
