@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight, Github } from 'lucide-react';
-import { Lang } from '../lib/cytoDomain';
+import type { BilingualText, Lang } from '../lib/cytoDomain';
 import { COSCI_TAGLINE, openShowcaseModel } from '../lib/modelShowcase';
 
 const CYTO_GITHUB_ORG_URL = 'https://github.com/Cyto-System';
@@ -12,10 +12,10 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = React.memo(({ lang }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navItems = [
+  const navItems: (BilingualText & { href: string; showcaseId?: 'coscientist' })[] = [
     { href: '#architecture', zh: '模型家族', en: 'Family' },
     { href: '#model-family', zh: '模型详解', en: 'Models' },
-    { href: '#model-coscientist', ...COSCI_TAGLINE, showcaseId: 'coscientist' as const },
+    { href: '#model-coscientist', ...COSCI_TAGLINE, showcaseId: 'coscientist' },
   ];
 
   const handleNavClick = (
