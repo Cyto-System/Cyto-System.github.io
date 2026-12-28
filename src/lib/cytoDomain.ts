@@ -347,7 +347,7 @@ export const CYTO_MODULES: CytoModule[] = [
     name: 'Cyto.CoScientist',
     tier: '03',
     tierTitle: { zh: '03 闭环发现', en: '03 Closed-Loop Discovery' },
-    shortRole: { zh: 'Re²Act 自主科研智能体', en: 'Re²Act research agent' },
+    shortRole: { zh: 'Re²Act · AI 科学家', en: 'Re²Act · AI Scientist' },
     tableTask: { zh: '生物信息学算法开发与开放式多组学研究', en: 'Bioinformatics algorithm development and open-ended multi-omics inquiry' },
     scaleLabel: { zh: '演化与审计双循环 · 回溯式上下文修订', en: 'Evolution-Audit Dual Loop · Retroactive Context Revision' },
     inputOutput: {

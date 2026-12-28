@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lang } from '../lib/cytoDomain';
-import { openShowcaseModel } from '../lib/modelShowcase';
+import { COSCI_TAGLINE, openShowcaseModel } from '../lib/modelShowcase';
 
 interface EcosystemAndFooterProps {
   lang: Lang;
@@ -38,7 +38,7 @@ export const EcosystemAndFooter: React.FC<EcosystemAndFooterProps> = React.memo(
             }}
             className="hover:text-white transition-colors"
           >
-            Cyto.CoScientist · Re²Act
+            {COSCI_TAGLINE[lang]}
           </a>
         </div>
       </div>

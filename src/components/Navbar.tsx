@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight, Github } from 'lucide-react';
 import { Lang } from '../lib/cytoDomain';
-import { openShowcaseModel } from '../lib/modelShowcase';
+import { COSCI_TAGLINE, openShowcaseModel } from '../lib/modelShowcase';
 
 const CYTO_GITHUB_ORG_URL = 'https://github.com/Cyto-System';
 
@@ -15,7 +15,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ lang }) => {
   const navItems = [
     { href: '#architecture', zh: '模型家族', en: 'Family' },
     { href: '#model-family', zh: '模型详解', en: 'Models' },
-    { href: '#model-coscientist', zh: 'Cyto.CoScientist · Re²Act', en: 'Cyto.CoScientist · Re²Act', showcaseId: 'coscientist' as const },
+    { href: '#model-coscientist', ...COSCI_TAGLINE, showcaseId: 'coscientist' as const },
   ];
 
   const handleNavClick = (
@@ -56,10 +56,10 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ lang }) => {
           <span>Cyto</span>
         </a>
 
-        {/* Zone 2: 5 Concise Single-Line Navigation Links */}
+        {/* Zone 2: Desktop navigation */}
         <nav
           aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600"
         >
           {navItems.map((item) => (
             <a
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ lang }) => {
             }
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden p-2 -mr-1 text-slate-700 hover:text-[#0C261B] hover:bg-emerald-950/[0.04] rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-emerald-600 cursor-pointer"
+            className="lg:hidden p-2 -mr-1 text-slate-700 hover:text-[#0C261B] hover:bg-emerald-950/[0.04] rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-emerald-600 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -108,17 +108,17 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ lang }) => {
 
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="md:hidden absolute inset-x-0 top-14 bg-white/98 backdrop-blur-md border-b border-emerald-950/10 px-5 py-3 shadow-[0_16px_36px_-18px_rgba(6,78,59,0.22)]">
+        <div className="lg:hidden absolute inset-x-0 top-14 bg-white/98 backdrop-blur-md border-b border-emerald-950/10 px-5 py-3 shadow-[0_16px_36px_-18px_rgba(6,78,59,0.22)]">
           <div className="divide-y divide-emerald-950/[0.06]">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.showcaseId)}
-                className="flex items-center justify-between py-2.5 text-sm font-medium text-slate-700 hover:text-emerald-700 transition-colors"
+                className="flex items-center justify-between gap-3 py-2.5 text-sm font-medium text-slate-700 hover:text-emerald-700 transition-colors"
               >
                 <span>{lang === 'zh' ? item.zh : item.en}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
               </a>
             ))}
           </div>

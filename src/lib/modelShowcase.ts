@@ -16,11 +16,16 @@ export interface ShowcaseModel {
   release: BilingualText;
 }
 
+export const COSCI_TAGLINE: BilingualText = {
+  zh: '面向长程自主生物学研究的 AI 科学家',
+  en: 'An AI Scientist for Long-Horizon Autonomous Biological Research',
+};
+
 export const SHOWCASE_MODELS: ShowcaseModel[] = [
   { id: 'spatial', index: '01', name: 'Cyto.Spatial', release: { zh: 'SUDOKU · 空间基座', en: 'SUDOKU · Spatial' } },
   { id: 'identity', index: '02', name: 'Cyto.Identity', release: { zh: 'scVerity · 开放世界注释', en: 'scVerity · Open-world annotation' } },
   { id: 'perturbation', index: '03', name: 'Cyto.Perturbation', release: { zh: 'PerturbOracle · 扰动迁移', en: 'PerturbOracle · Transfer' } },
-  { id: 'coscientist', index: '04', name: 'Cyto.CoScientist', release: { zh: 'Re²Act · 自主科研', en: 'Re²Act · Discovery' } },
+  { id: 'coscientist', index: '04', name: 'Cyto.CoScientist', release: { zh: 'Re²Act · AI 科学家', en: 'Re²Act · AI Scientist' } },
 ];
 
 export const SHOWCASE_HASH_PREFIX = '#model-';

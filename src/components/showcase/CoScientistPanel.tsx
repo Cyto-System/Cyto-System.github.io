@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Lang } from '../../lib/cytoDomain';
+import { COSCI_TAGLINE } from '../../lib/modelShowcase';
 import { CoSciArchitecture } from './CoSciArchitecture';
 import { CoSciResults } from './CoSciResults';
 import { CoSciCaseFilms } from './CoSciCaseFilms';
@@ -15,7 +16,7 @@ export const CoScientistPanel: React.FC<{ lang: Lang }> = ({ lang }) => {
         logo="/assets/coscientist/cytoco-logo.png"
         eyebrow="04 / CYTO.COSCIENTIST"
         name="Cyto.CoScientist"
-        tagline={zh ? '基于 Re²Act 的自主生命科学研究智能体' : 'Drift-Resistant Autonomous Biological Discovery with Re²Act'}
+        tagline={COSCI_TAGLINE[lang]}
         description={
           zh
             ? 'Cyto.CoScientist 通过 Re²Act（推理、修订、行动）开展生物信息学算法开发与开放式多组学研究。新证据出现时，智能体可以重启搁置的研究分支，修订假设、程序和分析方案。这种在模型参数固定时持续修订研究决策的过程称为任务内递归自改进（RSI）。'
